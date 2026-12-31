@@ -1,0 +1,620 @@
+ 
+# =====================================================
+# PYTHON PRACTICE ASSIGNMENT
+# =====================================================
+
+
+# ==================== OPERATORS ====================
+
+# Q1. Accept two numbers and perform all arithmetic operations
+
+a = int(input("Enter first number: "))
+b = int(input("Enter second number: "))
+
+print("Addition:", a + b)
+print("Subtraction:", a - b)
+print("Multiplication:", a * b)
+
+if b != 0:
+    print("Division:", a / b)
+    print("Floor Division:", a // b)
+    print("Modulus:", a % b)
+else:
+    print("Division by zero is not possible")
+
+print("Power:", a ** b)
+
+
+# Q2. Increase employee salary by 10% using assignment operators
+
+salary = float(input("Enter salary: "))
+salary += salary * 0.10
+print("Updated Salary:", salary)
+
+
+# Q3. Check whether an element exists in a list using membership operators
+
+numbers = [10, 20, 30, 40, 50]
+element = int(input("Enter element: "))
+
+if element in numbers:
+    print("Element exists")
+else:
+    print("Element does not exist")
+
+
+# ==================== NORMAL IF-ELSE ====================
+
+# Q4. Check whether a number is even or odd
+
+num = int(input("Enter number: "))
+
+if num % 2 == 0:
+    print("Even")
+else:
+    print("Odd")
+
+
+# Q5. Check voting eligibility based on age
+
+age = int(input("Enter age: "))
+
+if age >= 18:
+    print("Eligible for Voting")
+else:
+    print("Not Eligible for Voting")
+
+
+# Q6. Check whether two numbers are equal or different
+
+a = int(input("Enter first number: "))
+b = int(input("Enter second number: "))
+
+if a == b:
+    print("Numbers are Equal")
+else:
+    print("Numbers are Different")
+
+
+# ==================== NESTED IF-ELSE ====================
+
+# Q7. Find the greatest among three numbers
+
+a = int(input("Enter first number: "))
+b = int(input("Enter second number: "))
+c = int(input("Enter third number: "))
+
+if a > b:
+    if a > c:
+        print("Greatest:", a)
+    else:
+        print("Greatest:", c)
+else:
+    if b > c:
+        print("Greatest:", b)
+    else:
+        print("Greatest:", c)
+
+
+# Q8. Check student exam eligibility using marks and attendance,
+# then display grade
+
+marks = float(input("Enter marks: "))
+attendance = float(input("Enter attendance: "))
+
+if attendance >= 75:
+    print("Eligible for Exam")
+
+    if marks >= 90:
+        print("Grade: A+")
+    elif marks >= 80:
+        print("Grade: A")
+    elif marks >= 70:
+        print("Grade: B")
+    elif marks >= 60:
+        print("Grade: C")
+    elif marks >= 40:
+        print("Grade: D")
+    else:
+        print("Grade: Fail")
+else:
+    print("Not Eligible for Exam")
+
+
+# Q9. Create an ATM withdrawal eligibility program
+
+balance = 10000
+amount = int(input("Enter withdrawal amount: "))
+
+if amount > 0:
+    if amount <= balance:
+        if amount % 100 == 0:
+            balance -= amount
+            print("Withdrawal Successful")
+            print("Remaining Balance:", balance)
+        else:
+            print("Enter amount in multiples of 100")
+    else:
+        print("Insufficient Balance")
+else:
+    print("Invalid Amount")
+
+
+# ==================== LADDER IF-ELSE ====================
+
+# Q10. Accept marks and display grades from A+ to Fail
+
+marks = float(input("Enter marks: "))
+
+if marks >= 90 and marks <= 100:
+    print("Grade: A+")
+elif marks >= 80:
+    print("Grade: A")
+elif marks >= 70:
+    print("Grade: B")
+elif marks >= 60:
+    print("Grade: C")
+elif marks >= 40:
+    print("Grade: D")
+elif marks >= 0:
+    print("Grade: Fail")
+else:
+    print("Invalid Marks")
+
+
+# Q11. Check whether number is positive, negative or zero
+
+num = int(input("Enter number: "))
+
+if num > 0:
+    print("Positive Number")
+elif num < 0:
+    print("Negative Number")
+else:
+    print("Zero")
+
+
+# ==================== LIST ====================
+
+# Q12. Create a list of 10 numbers and print all elements
+
+numbers = [10, 20, 30, 40, 50, 60, 70, 80, 90, 100]
+
+for num in numbers:
+    print(num)
+
+
+# Q13. Calculate sum without using sum()
+
+numbers = [10, 20, 30, 40, 50]
+total = 0
+
+for num in numbers:
+    total += num
+
+print("Sum:", total)
+
+
+# Q14. Find largest and smallest without built-in functions
+
+numbers = [45, 12, 78, 34, 89, 23]
+
+largest = numbers[0]
+smallest = numbers[0]
+
+for num in numbers:
+    if num > largest:
+        largest = num
+
+    if num < smallest:
+        smallest = num
+
+print("Largest:", largest)
+print("Smallest:", smallest)
+
+
+# Q15. Reverse a list without reverse() or slicing
+
+numbers = [10, 20, 30, 40, 50]
+reversed_list = []
+
+for i in range(len(numbers) - 1, -1, -1):
+    reversed_list.append(numbers[i])
+
+print("Reversed List:", reversed_list)
+
+
+# Q16. Remove duplicates without using set()
+
+numbers = [10, 20, 10, 30, 20, 40, 50, 30]
+unique_list = []
+
+for num in numbers:
+    if num not in unique_list:
+        unique_list.append(num)
+
+print("Unique List:", unique_list)
+
+
+# Q17. Separate even and odd numbers into different lists
+
+numbers = [10, 15, 20, 25, 30, 35, 40]
+
+even_list = []
+odd_list = []
+
+for num in numbers:
+    if num % 2 == 0:
+        even_list.append(num)
+    else:
+        odd_list.append(num)
+
+print("Even List:", even_list)
+print("Odd List:", odd_list)
+
+
+# Q18. Find second-largest element without sorting
+
+numbers = [10, 40, 20, 50, 30, 50]
+
+largest = None
+second_largest = None
+
+for num in numbers:
+    if largest is None or num > largest:
+        second_largest = largest
+        largest = num
+
+    elif num != largest and (
+        second_largest is None or num > second_largest
+    ):
+        second_largest = num
+
+print("Second Largest:", second_largest)
+
+
+# Q19. Merge two lists without extend() or +
+
+list1 = [10, 20, 30]
+list2 = [40, 50, 60]
+merged_list = []
+
+for num in list1:
+    merged_list.append(num)
+
+for num in list2:
+    merged_list.append(num)
+
+print("Merged List:", merged_list)
+
+
+# Q20. Find frequency of each element using loops
+
+numbers = [10, 20, 10, 30, 20, 10, 40]
+visited = []
+
+for num in numbers:
+    if num not in visited:
+        count = 0
+
+        for element in numbers:
+            if element == num:
+                count += 1
+
+        print(num, "occurs", count, "times")
+        visited.append(num)
+
+
+# ==================== SET ====================
+
+# Q21. Find union of two sets
+
+set1 = {10, 20, 30, 40}
+set2 = {30, 40, 50, 60}
+
+print("Union:", set1.union(set2))
+
+
+# Q22. Find intersection of two sets
+
+set1 = {10, 20, 30, 40}
+set2 = {30, 40, 50, 60}
+
+print("Intersection:", set1.intersection(set2))
+
+
+# Q23. Find difference between two sets
+
+set1 = {10, 20, 30, 40}
+set2 = {30, 40, 50, 60}
+
+print("Difference:", set1.difference(set2))
+
+
+# Q24. Find symmetric difference between two sets
+
+set1 = {10, 20, 30, 40}
+set2 = {30, 40, 50, 60}
+
+print("Symmetric Difference:", set1.symmetric_difference(set2))
+
+
+# ==================== TUPLE ====================
+
+# Q25. Find largest and smallest elements in tuple using loop
+
+numbers = (45, 12, 78, 34, 89, 23)
+
+largest = numbers[0]
+smallest = numbers[0]
+
+for num in numbers:
+    if num > largest:
+        largest = num
+
+    if num < smallest:
+        smallest = num
+
+print("Largest:", largest)
+print("Smallest:", smallest)
+
+
+# Q26. Count occurrence without using count()
+
+numbers = (10, 20, 10, 30, 10, 40, 20)
+
+element = int(input("Enter element to count: "))
+count = 0
+
+for num in numbers:
+    if num == element:
+        count += 1
+
+print("Occurrence:", count)
+
+
+# ==================== DICTIONARY ====================
+
+# Q27. Create student dictionary and display all details
+
+student = {
+    "Name": "Asawari",
+    "Roll_No": 101,
+    "Branch": "AI & DS",
+    "College": "NKOCET",
+    "Marks": 90
+}
+
+for key, value in student.items():
+    print(key, ":", value)
+
+
+# Q28. Check whether a given key exists
+
+student = {
+    "Name": "Asawari",
+    "Age": 21,
+    "Branch": "AI & DS",
+    "Marks": 90
+}
+
+key = input("Enter key to search: ")
+
+if key in student:
+    print("Key Exists")
+    print("Value:", student[key])
+else:
+    print("Key Does Not Exist")
+
+
+# Q29. Delete a particular key and display updated dictionary
+
+student = {
+    "Name": "Asawari",
+    "Age": 21,
+    "Branch": "AI & DS",
+    "Marks": 90
+}
+
+key = input("Enter key to delete: ")
+
+if key in student:
+    del student[key]
+    print("Updated Dictionary:", student)
+else:
+    print("Key Not Found")
+
+
+# Q30. Find student with highest marks from five students
+
+students = {
+    "Rahul": 85,
+    "Priya": 92,
+    "Amit": 78,
+    "Sneha": 95,
+    "Asawari": 90
+}
+
+highest_marks = -1
+topper = ""
+
+for name, marks in students.items():
+    if marks > highest_marks:
+        highest_marks = marks
+        topper = name
+
+print("Topper:", topper)
+print("Highest Marks:", highest_marks)
+
+
+# ==================== LOOPS ====================
+
+# Q31. Print first N terms of Fibonacci series
+
+n = int(input("Enter number of terms: "))
+
+a = 0
+b = 1
+
+if n <= 0:
+    print("Enter positive number")
+else:
+    for i in range(n):
+        print(a, end=" ")
+        a, b = b, a + b
+
+    print()
+
+
+# Q32. Calculate factorial using for loop
+
+num = int(input("Enter number: "))
+factorial = 1
+
+if num < 0:
+    print("Factorial not possible")
+else:
+    for i in range(1, num + 1):
+        factorial *= i
+
+    print("Factorial:", factorial)
+
+
+# Q33. Check whether a number is palindrome
+
+num = int(input("Enter number: "))
+original = num
+reverse = 0
+
+if num < 0:
+    print("Not a Palindrome")
+else:
+    while num > 0:
+        digit = num % 10
+        reverse = reverse * 10 + digit
+        num //= 10
+
+    if original == reverse:
+        print("Palindrome Number")
+    else:
+        print("Not a Palindrome")
+
+
+# Q34. Check whether a number is Armstrong number
+
+num = int(input("Enter number: "))
+original = num
+temp = num
+
+if num < 0:
+    print("Not an Armstrong Number")
+else:
+    digits = len(str(num))
+    total = 0
+
+    while temp > 0:
+        digit = temp % 10
+        total += digit ** digits
+        temp //= 10
+
+    if original == total:
+        print("Armstrong Number")
+    else:
+        print("Not an Armstrong Number")
+
+
+# Q35. Check whether a number is prime
+
+num = int(input("Enter number: "))
+
+if num <= 1:
+    print("Not a Prime Number")
+else:
+    is_prime = True
+
+    for i in range(2, num):
+        if num % i == 0:
+            is_prime = False
+            break
+
+    if is_prime:
+        print("Prime Number")
+    else:
+        print("Not a Prime Number")
+
+
+# Q36. Reverse a number using while loop
+
+num = int(input("Enter number: "))
+original = num
+reverse = 0
+
+sign = -1 if num < 0 else 1
+num = abs(num)
+
+while num > 0:
+    digit = num % 10
+    reverse = reverse * 10 + digit
+    num //= 10
+
+reverse *= sign
+
+print("Original Number:", original)
+print("Reversed Number:", reverse)
+
+
+# Q37. Calculate sum of digits of a number
+
+num = int(input("Enter number: "))
+num = abs(num)
+total = 0
+
+while num > 0:
+    digit = num % 10
+    total += digit
+    num //= 10
+
+print("Sum of Digits:", total)
+
+
+# ==================== FUNCTIONS ====================
+
+# Q38. Create function to calculate factorial using loop
+
+def factorial(num):
+    result = 1
+
+    if num < 0:
+        return "Factorial not possible"
+
+    for i in range(1, num + 1):
+        result *= i
+
+    return result
+
+
+n = int(input("Enter number: "))
+print("Factorial:", factorial(n))
+
+
+# Q39. Create function to check whether a number is prime
+
+def check_prime(num):
+    if num <= 1:
+        return False
+
+    for i in range(2, num):
+        if num % i == 0:
+            return False
+
+    return True
+
+
+n = int(input("Enter number: "))
+
+if check_prime(n):
+    print("Prime Number")
+else:
+    print("Not a Prime Number")
+ 
+```
